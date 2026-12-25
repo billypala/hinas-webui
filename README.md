@@ -2,6 +2,24 @@
 
 轻量级海纳思（Hi3798MV200 / n2ns1，Ubuntu 20.04 aarch64）Web 控制台，单文件 Python 3 标准库后端 + 单页前端，常驻内存很低，不依赖数据库和前端构建链。
 
+![hinas-webui 总览](docs/screenshots/dashboard.png)
+
+> 截图使用脱敏演示数据：IP `192.168.1.100`、MAC `02:1a:2b:3c:4d:5e`、主机名 `hinas-n2ns1` 均为占位，不是真实设备信息。
+
+## 界面截图
+
+**登录页**：直接校验系统 root 密码，与 SSH / 串口 / tty1 同步。
+
+![登录页](docs/screenshots/login.png)
+
+**MMZ 媒体内存**：查看当前生效 / 下次启动档位与使用量，四档切换写入 bootargs。
+
+![MMZ 面板](docs/screenshots/mmz.png)
+
+**运行监测与日志**：服务、进程和系统日志按需定时刷新，退出登录即停止。
+
+![运行监测](docs/screenshots/monitor.png)
+
 ## 功能
 
 - **登录与账号**：WebUI 直接校验系统 root 密码，登录后修改的密码通过 `chpasswd` 写回系统，SSH / 串口 / tty1 同步生效。
