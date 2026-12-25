@@ -67,7 +67,8 @@ sudo bash uninstall.sh --purge   # 同时删除 /opt/hinas-webui（含配置备�
 
 - 固件压缩包：`hinas-n2ns1-webui-hitool-20261226.zip`（154,247,703 字节）
 - SHA-256：`2acc5be6ff474fb882918f347b8dc7b69a2e31cbf33faae803f68c58f2d78028`
-- 国内 CDN 镜像（豆包附件链接）：https://aka.doubaocdn.com/s/I0pz6037q8
+- GitHub Release 下载（推荐）：https://github.com/billypala/hinas-n2ns1-slim/releases/tag/v2026.12.26
+- 固件说明仓库：https://github.com/billypala/hinas-n2ns1-slim
 
 压缩包包含：
 
