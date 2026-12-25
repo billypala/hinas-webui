@@ -1,0 +1,16 @@
+[Unit]
+Description=Hinas WebUI (port 8080)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/hinas-webui
+ExecStart=/usr/bin/python3 /opt/hinas-webui/server.py
+Restart=always
+RestartSec=2
+Nice=5
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target

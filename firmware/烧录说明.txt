@@ -1,0 +1,33 @@
+﻿海纳思 Hi3798MV200 n2ns1 极简 Ubuntu 20.04 + 自研 WebUI HiTool 刷机包
+====================================================================
+
+重要：本包仅适用于 Hi3798MV200（n2ns1，4G eMMC，64 位）盒子！
+分区布局已把原 512M backup 分区合并进根分区，根分区从 118M 开始，总大小约 3.66 GiB。
+
+一、包含内容
+- emmc_TTL-hi3798n2-64-webui.xml   HiTool 分区表（GB2312，全部默认勾选）
+- fastboot-hi3798mv2dmc-n2ns1-64.bin / bootargs9-64-webui.bin / baseparam.img / pq_param.bin
+- logo-cwnas.img                   CWNAS 开机 Logo
+- hi_kernel-n2-64.bin / recoverybox64.ext4（p7 救援区）
+- rootfs-64.img.gz                 合并后根文件系统（解压约 3.83GB，ext4）
+- SHA256SUMS.txt                   文件校验值
+- 解压rootfs-64.bat               Windows 下双击解压 rootfs（也可 7-Zip 解压）
+
+二、烧录前准备
+1. 关闭串口监视工具，释放 COM 口；用 USB-TTL + 网线连接盒子与电脑。
+2. 把本目录的 rootfs-64.img.gz 解压为 rootfs-64.img（与本 XML 同目录）。
+3. 打开 HiTool → 烧写 → 选择 Hi3798MV200（TTL + 网口）→ 导入 emmc_TTL-hi3798n2-64-webui.xml。
+4. 确认 8 个分区均已勾选 → 开始烧写，等待完成并断电重启。
+
+三、首次启动
+- 默认用户：root，默认密码：ecoo1234（系统 root、SSH、串口、WebUI 共用，请首次登录后立即修改）。
+- WebUI：http://设备IP:8080/ （DHCP 自动获取 IP，可在路由器查看；串口/HDMI tty1 登录后 cat /proc/cmdline 或 ip addr 查看）。
+- 首次启动会自动重新生成 /etc/machine-id 与 SSH 主机密钥，不同盒子不会共用主机密钥。
+- 当前 MMZ 默认 256MB（约 656MB Linux 可用内存）；WebUI 内可切换 128/64/32MB，需重启生效。
+- 镜像内网卡 MAC 为通用占位 00:11:22:33:44:55；多台设备同时使用请立即在 WebUI「修改 MAC」里点随机 MAC。
+- HDMI 输出由 fbvc 服务把 tty1 镜像到 fb0；播放视频时 WebUI 会临时停 fbvc，停止后恢复 tty 界面。
+
+四、免责声明
+- 本包为个人备份/修改版，非海纳思或海思官方固件；因刷机造成的数据丢失、硬件损坏由使用者自行承担。
+- fastboot / kernel / recovery / baseparam / pqparam 等原厂闭源分区版权归原权利人，仅供个人学习与设备维护，请勿商用或二次分发。
+- 根文件系统内含 johnvansickle.com 的 FFmpeg 7.0.2-static（GPLv3，源码：https://johnvansickle.com/ffmpeg/ ）。
